@@ -13,7 +13,7 @@
  *   {"op":"create","item":1,"start":…,"end":…}  or  {"op":"transition","id":1,"to":"declined","actor":"seller"}
  */
 
-$core = rtrim(getenv('SHOPCLASS_CORE') ?: dirname(__DIR__, 4) . '/osclass', '/');
+$core = rtrim(getenv('SHOPCLASS_CORE') ?: dirname(__DIR__, 4) . '/shopclass', '/');
 require_once $core . '/tests/lib/scratchdb.php';
 scratchdb_bootstrap((string) ($argv[1] ?? ''));
 require_once $core . '/tests/lib/stubs.php';
