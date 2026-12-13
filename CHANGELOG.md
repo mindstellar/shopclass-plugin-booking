@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- My account → Bookings shows only to a user with a booking, or a listing in a category that takes bookings. On Shopclass 7.2 it sits under Selling with a calendar icon.
+
 ## 0.2.2
 
 ### Changed

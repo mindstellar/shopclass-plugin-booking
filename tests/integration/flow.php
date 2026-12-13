@@ -398,6 +398,24 @@ pin('a stranger sees none', 0, count($store->forSeller($stranger)));
 check('titles come with them', $store->forSeller($seller)[0]['s_title'] !== '');
 pin('the buyer sees their own', 7, count($store->forBuyer($buyer)));
 check('the buyer, the seller and nobody else take part', $store->hasAnyFor($buyer) && $store->hasAnyFor($seller) && !$store->hasAnyFor($stranger) && !$store->hasAnyFor(0));
+$host  = seed_user($admin, 'host', 'host@example.test');
+$owner = seed_user($admin, 'owner', 'owner@example.test');
+seed_item($admin, $cottages, $host, 'Lake hut');
+seed_item($admin, $carsCat, $owner, 'Van');
+$hasEntry = static function (int $userId): bool {
+    $was                  = $GLOBALS['test_user'];
+    $GLOBALS['test_user'] = $userId;
+    $has                  = in_array('opt_booking', array_column(Plugin::menu(array()), 'class'), true);
+    $GLOBALS['test_user'] = $was;
+
+    return $has;
+};
+pin(
+    'Bookings shows for a booker, a booked seller and a listing in a bookable category; not for no listing or a listing elsewhere',
+    array('buyer' => true, 'seller' => true, 'host' => true, 'stranger' => false, 'owner' => false),
+    array('buyer' => $hasEntry($buyer), 'seller' => $hasEntry($seller), 'host' => $hasEntry($host), 'stranger' => $hasEntry($stranger), 'owner' => $hasEntry($owner))
+);
+
 $counts = $store->countByStatus();
 pin('the admin counts by status', array(4, 2, 1, 2, 1), array($counts['pending'], $counts['confirmed'], $counts['declined'], $counts['cancelled'], $counts['expired']));
 $ics = Ical::build('Sea cottage', 'example.test', $store->feed($cottage, time() - 86400), $tz, time());
