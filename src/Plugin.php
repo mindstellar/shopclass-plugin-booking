@@ -275,23 +275,46 @@ final class Plugin
     }
 
     /**
-     * The account nav entry.
+     * The account nav entry, for a user with a booking or a listing in a category that takes bookings.
      *
-     * @param mixed $items
+     * @param mixed                      $items
+     * @param (callable(int):bool)|null  $takesPart stand-in for the database check in tests
      *
      * @return mixed
      */
-    public static function menu($items)
+    public static function menu($items, ?callable $takesPart = null)
     {
         if (!is_array($items)) {
+            return $items;
+        }
+        $userId = function_exists('osc_logged_user_id') ? (int) osc_logged_user_id() : 0;
+        if ($userId <= 0 || !($takesPart ?? array(self::class, 'takesPart'))($userId)) {
             return $items;
         }
         $items[] = array(
             'name'  => __('Bookings', 'booking'),
             'url'   => osc_route_url(self::ROUTE_ACCOUNT),
             'class' => 'opt_booking',
+            'group' => 'selling',
+            'order' => 40,
+            'icon'  => 'calendar',
         );
 
         return $items;
+    }
+
+    private static function takesPart(int $userId): bool
+    {
+        $service = self::service();
+        if ($service->store()->hasAnyFor($userId)) {
+            return true;
+        }
+        foreach ($service->store()->sellerItems($userId) as $row) {
+            if ($service->config()->modeForCategory((int) $row['fk_i_category_id']) !== '') {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

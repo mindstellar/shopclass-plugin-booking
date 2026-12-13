@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Booking Calendar 0.1.0\n"
+"Project-Id-Version: Booking Calendar 0.2.2\n"
 "Report-Msgid-Bugs-To: https://github.com/mindstellar/shopclass-plugin-booking/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -57,7 +57,7 @@ msgstr ""
 msgid "Almost done: we sent you an e-mail. Open the link in it to send your request."
 msgstr ""
 
-#: admin/bookings.php:47
+#: admin/bookings.php:48
 msgid "Asked"
 msgstr ""
 
@@ -86,7 +86,7 @@ msgstr ""
 msgid "Booking Calendar"
 msgstr ""
 
-#: index.php:55
+#: index.php:56
 msgid "Booking Calendar needs Shopclass 7.0 and is switched off. Update Shopclass to use it."
 msgstr ""
 
@@ -136,9 +136,9 @@ msgstr ""
 
 #: admin/bookings.php:36
 #: src/Admin.php:27
-#: src/Admin.php:42
+#: src/Admin.php:37
 #: src/Plugin.php:162
-#: src/Plugin.php:290
+#: src/Plugin.php:295
 #: views/account.php:98
 msgid "Bookings"
 msgstr ""
@@ -147,11 +147,11 @@ msgstr ""
 msgid "Bookings are off for this listing."
 msgstr ""
 
-#: admin/bookings.php:52
+#: admin/bookings.php:53
 msgid "Bookings show here once buyers send requests."
 msgstr ""
 
-#: admin/bookings.php:47
+#: admin/bookings.php:48
 msgid "Buyer"
 msgstr ""
 
@@ -298,7 +298,7 @@ msgstr ""
 msgid "Every booking is listed under Plugins → Bookings."
 msgstr ""
 
-#: src/Admin.php:43
+#: src/Admin.php:38
 msgid "Every booking on the site. Sellers accept or decline requests from their account; requests nobody answers expire on their own."
 msgstr ""
 
@@ -338,7 +338,7 @@ msgstr ""
 msgid "How far ahead buyers can book."
 msgstr ""
 
-#: admin/bookings.php:47
+#: admin/bookings.php:48
 msgid "ID"
 msgstr ""
 
@@ -370,7 +370,7 @@ msgstr ""
 msgid "Limits per buyer"
 msgstr ""
 
-#: admin/bookings.php:47
+#: admin/bookings.php:48
 msgid "Listing"
 msgstr ""
 
@@ -423,7 +423,7 @@ msgstr ""
 msgid "Nights: buyers pick dates. Time slots: buyers pick a time."
 msgstr ""
 
-#: admin/bookings.php:52
+#: admin/bookings.php:53
 msgid "No bookings"
 msgstr ""
 
@@ -475,7 +475,7 @@ msgstr ""
 msgid "Opening hours"
 msgstr ""
 
-#: admin/bookings.php:71
+#: admin/bookings.php:72
 msgid "Pages"
 msgstr ""
 
@@ -580,7 +580,7 @@ msgid "Send my booking request"
 msgstr ""
 
 #: src/Admin.php:28
-#: src/Admin.php:45
+#: src/Admin.php:40
 msgid "Settings"
 msgstr ""
 
@@ -608,7 +608,7 @@ msgstr ""
 msgid "Sorry, the seller declined your booking request."
 msgstr ""
 
-#: admin/bookings.php:47
+#: admin/bookings.php:48
 msgid "Status"
 msgstr ""
 
@@ -820,7 +820,7 @@ msgstr ""
 msgid "Wednesday"
 msgstr ""
 
-#: admin/bookings.php:47
+#: admin/bookings.php:48
 msgid "When"
 msgstr ""
 

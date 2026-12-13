@@ -397,6 +397,7 @@ pin('the seller sees requests for their listings', 10, count($store->forSeller($
 pin('a stranger sees none', 0, count($store->forSeller($stranger)));
 check('titles come with them', $store->forSeller($seller)[0]['s_title'] !== '');
 pin('the buyer sees their own', 7, count($store->forBuyer($buyer)));
+check('the buyer, the seller and nobody else take part', $store->hasAnyFor($buyer) && $store->hasAnyFor($seller) && !$store->hasAnyFor($stranger) && !$store->hasAnyFor(0));
 $counts = $store->countByStatus();
 pin('the admin counts by status', array(4, 2, 1, 2, 1), array($counts['pending'], $counts['confirmed'], $counts['declined'], $counts['cancelled'], $counts['expired']));
 $ics = Ical::build('Sea cottage', 'example.test', $store->feed($cottage, time() - 86400), $tz, time());

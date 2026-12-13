@@ -587,6 +587,22 @@ final class BookingStore
     }
 
     /**
+     * Whether $userId made a booking or owns a listing someone booked.
+     */
+    public function hasAnyFor(int $userId): bool
+    {
+        if ($userId <= 0) {
+            return false;
+        }
+
+        return (bool) Db::scalar(
+            'SELECT EXISTS(SELECT 1 FROM ' . self::t('t_booking') . ' WHERE fk_i_user_id = ?)'
+            . ' OR EXISTS(SELECT 1 FROM ' . self::t('t_booking') . ' b JOIN ' . self::t('t_item') . ' i ON i.pk_i_id = b.fk_i_item_id WHERE i.fk_i_user_id = ?)',
+            array($userId, $userId)
+        );
+    }
+
+    /**
      * Remove everything the plugin holds for a deleted listing.
      */
     public function forgetItem(int $itemId): void
