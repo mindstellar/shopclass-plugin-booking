@@ -397,6 +397,38 @@ pin('the seller sees requests for their listings', 10, count($store->forSeller($
 pin('a stranger sees none', 0, count($store->forSeller($stranger)));
 check('titles come with them', $store->forSeller($seller)[0]['s_title'] !== '');
 pin('the buyer sees their own', 7, count($store->forBuyer($buyer)));
+check('the buyer, the seller and nobody else take part', $store->hasAnyFor($buyer) && $store->hasAnyFor($seller) && !$store->hasAnyFor($stranger) && !$store->hasAnyFor(0));
+$host  = seed_user($admin, 'host', 'host@example.test');
+$owner = seed_user($admin, 'owner', 'owner@example.test');
+seed_item($admin, $cottages, $host, 'Lake hut');
+seed_item($admin, $carsCat, $owner, 'Van');
+$busy = seed_user($admin, 'busy', 'busy@example.test');
+seed_item($admin, $seaside, $busy, 'Beach hut');
+$filler = (int) $admin->query("SELECT pk_i_id FROM {$p}t_item WHERE fk_i_user_id = $busy")->fetch_row()[0];
+$admin->query("INSERT INTO {$p}t_item (fk_i_user_id, fk_i_category_id, dt_pub_date, dt_first_pub_date, dt_mod_date, fk_c_currency_code, s_contact_email, s_ip, b_premium, b_enabled, b_active, b_spam, s_secret)"
+    . " SELECT fk_i_user_id, $carsCat, dt_pub_date, dt_first_pub_date, dt_mod_date, fk_c_currency_code, s_contact_email, s_ip, 0, 1, 1, 0, s_secret FROM {$p}t_item i"
+    . " JOIN (SELECT 1 FROM {$p}t_user LIMIT 1) one CROSS JOIN (SELECT a.n FROM (SELECT 0 n UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4) a, (SELECT 0 n UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4) b, (SELECT 0 n UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9) c) n"
+    . " WHERE i.pk_i_id = $filler");
+$hasEntry = static function (int $userId): bool {
+    $was                  = $GLOBALS['test_user'];
+    $GLOBALS['test_user'] = $userId;
+    $has                  = in_array('opt_booking', array_column(Plugin::menu(array()), 'class'), true);
+    $GLOBALS['test_user'] = $was;
+
+    return $has;
+};
+pin(
+    'Bookings shows for a booker, a booked seller and a listing in a bookable category; not for no listing or a listing elsewhere',
+    array('buyer' => true, 'seller' => true, 'host' => true, 'stranger' => false, 'owner' => false),
+    array('buyer' => $hasEntry($buyer), 'seller' => $hasEntry($seller), 'host' => $hasEntry($host), 'stranger' => $hasEntry($stranger), 'owner' => $hasEntry($owner))
+);
+pin('a seller with 250 newer listings elsewhere still gets it for an old one in a bookable subcategory', array(251, true), array(
+    (int) $admin->query("SELECT COUNT(*) FROM {$p}t_item WHERE fk_i_user_id = $busy")->fetch_row()[0],
+    $hasEntry($busy),
+));
+$admin->query("UPDATE {$p}t_item SET fk_i_category_id = $cottages WHERE fk_i_user_id = $owner");
+pin('the answer is worked out once per request', false, $hasEntry($owner));
+
 $counts = $store->countByStatus();
 pin('the admin counts by status', array(4, 2, 1, 2, 1), array($counts['pending'], $counts['confirmed'], $counts['declined'], $counts['cancelled'], $counts['expired']));
 $ics = Ical::build('Sea cottage', 'example.test', $store->feed($cottage, time() - 86400), $tz, time());

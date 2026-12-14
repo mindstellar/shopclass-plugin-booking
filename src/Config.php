@@ -153,6 +153,33 @@ final class Config
     }
 
     /**
+     * The ids in $parentOf (category id => parent id, 0 at the root) that take bookings,
+     * by their own mode or the nearest parent's.
+     *
+     * @param array<int,int> $parentOf
+     *
+     * @return int[]
+     */
+    public function bookableIds(array $parentOf): array
+    {
+        if ($this->categories === array()) {
+            return array();
+        }
+        $out = array();
+        foreach ($parentOf as $id => $parent) {
+            $chain = array();
+            for ($up = (int) $parent; $up > 0 && !in_array($up, $chain, true) && $up !== (int) $id; $up = (int) ($parentOf[$up] ?? 0)) {
+                $chain[] = $up;
+            }
+            if ($this->modeFor((int) $id, $chain) !== '') {
+                $out[] = (int) $id;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
      * Stored JSON to category id => mode, keeping only modes the plugin knows.
      *
      * @return array<int,string>

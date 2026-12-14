@@ -275,23 +275,58 @@ final class Plugin
     }
 
     /**
-     * The account nav entry.
+     * The account nav entry, for a user with a booking or a listing in a category that takes bookings.
      *
-     * @param mixed $items
+     * @param mixed                      $items
+     * @param (callable(int):bool)|null  $takesPart stand-in for the database check in tests
      *
      * @return mixed
      */
-    public static function menu($items)
+    public static function menu($items, ?callable $takesPart = null)
     {
         if (!is_array($items)) {
+            return $items;
+        }
+        $userId = function_exists('osc_logged_user_id') ? (int) osc_logged_user_id() : 0;
+        if ($userId <= 0 || !($takesPart ?? array(self::class, 'takesPart'))($userId)) {
             return $items;
         }
         $items[] = array(
             'name'  => __('Bookings', 'booking'),
             'url'   => osc_route_url(self::ROUTE_ACCOUNT),
             'class' => 'opt_booking',
+            'group' => 'selling',
+            'order' => 40,
+            'icon'  => 'calendar',
         );
 
         return $items;
+    }
+
+    private static function takesPart(int $userId): bool
+    {
+        static $known = array();
+        if (!isset($known[$userId])) {
+            $store = self::service()->store();
+            $known[$userId] = $store->hasAnyFor($userId)
+                || $store->hasItemIn($userId, self::service()->config()->bookableIds(self::categoryParents()));
+        }
+
+        return $known[$userId];
+    }
+
+    /**
+     * Every category id => its parent's id (0 at the root).
+     *
+     * @return array<int,int>
+     */
+    private static function categoryParents(): array
+    {
+        $out = array();
+        foreach ((array) \Category::getInstance()->listAll(false) as $row) {
+            $out[(int) $row['pk_i_id']] = (int) ($row['fk_i_parent_id'] ?? 0);
+        }
+
+        return $out;
     }
 }
