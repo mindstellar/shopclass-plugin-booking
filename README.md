@@ -24,7 +24,7 @@ Lets buyers book a Shopclass listing for dates or a time slot: holiday rentals, 
 3. Under **Defaults and limits**, set **Slot length (minutes)**, **Minimum nights**, **Book ahead (days)** and **Request expiry (hours)**. Tick **Let sellers import calendars** to allow imports (off by default).
 4. Under **Limits per buyer**, set **Requests per hour**, **Open per listing** and **Open in total**. 0 means no limit for the hourly field.
 5. Under **Guests**, tick **Allow guest requests** and set **Guest requests per hour**.
-6. Sellers open My account → Bookings (shown once they have a listing in a category that takes bookings), choose a listing and tick **Take bookings for this listing**. They set the minimum stay or slot length, weekly hours, a price note, closed dates and auto-confirm.
+6. Sellers open My account → Bookings (shown to a user with a booking, made or received, or with a listing in a category that takes bookings), choose a listing and tick **Take bookings for this listing**. They set the minimum stay or slot length, weekly hours, a price note, closed dates and auto-confirm.
 
 Listings in other categories show nothing. Pages without a calendar load nothing.
 

@@ -305,16 +305,28 @@ final class Plugin
 
     private static function takesPart(int $userId): bool
     {
-        $service = self::service();
-        if ($service->store()->hasAnyFor($userId)) {
-            return true;
-        }
-        foreach ($service->store()->sellerItems($userId) as $row) {
-            if ($service->config()->modeForCategory((int) $row['fk_i_category_id']) !== '') {
-                return true;
-            }
+        static $known = array();
+        if (!isset($known[$userId])) {
+            $store = self::service()->store();
+            $known[$userId] = $store->hasAnyFor($userId)
+                || $store->hasItemIn($userId, self::service()->config()->bookableIds(self::categoryParents()));
         }
 
-        return false;
+        return $known[$userId];
+    }
+
+    /**
+     * Every category id => its parent's id (0 at the root).
+     *
+     * @return array<int,int>
+     */
+    private static function categoryParents(): array
+    {
+        $out = array();
+        foreach ((array) \Category::getInstance()->listAll(false) as $row) {
+            $out[(int) $row['pk_i_id']] = (int) ($row['fk_i_parent_id'] ?? 0);
+        }
+
+        return $out;
     }
 }
