@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 
 ### Changed
-- My account → Bookings shows only to a user with a booking, or a listing in a category that takes bookings. On Shopclass 7.2 it sits under Selling with a calendar icon.
+- Links and forms keep the visitor's language on Shopclass 7.3 and later.
+- Bookings appears only for users with a booking or a listing in a bookable category.
+- On Shopclass 7.2, Bookings appears under Selling with a calendar icon.
+- The account menu checks bookable listings once per request.
 
 ## 0.2.2
 

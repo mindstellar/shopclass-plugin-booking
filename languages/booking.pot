@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Booking Calendar 0.2.2\n"
+"Project-Id-Version: Booking Calendar 0.2.3\n"
 "Report-Msgid-Bugs-To: https://github.com/mindstellar/shopclass-plugin-booking/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
