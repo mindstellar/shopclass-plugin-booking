@@ -68,7 +68,7 @@ final class Front
     public static function request(): void
     {
         $itemId = Params::getParamInt('item');
-        $back   = ($itemId > 0 ? (string) osc_item_url_ns($itemId) : osc_base_url()) . '#booking';
+        $back   = ($itemId > 0 ? (string) osc_item_url_ns($itemId) : Plugin::homeUrl()) . '#booking';
         if (!self::isPost()) {
             osc_redirect_to($back);
         }

@@ -100,6 +100,7 @@ $messages = array(
         </div>
         <?php } else { ?>
         <form class="booking-form nocsrf" method="post" action="<?php echo osc_esc_html($booking['action']); ?>">
+            <?php echo Plugin::languageField(); ?>
             <?php echo osc_csrf_token_form(); ?>
             <input type="hidden" name="item" value="<?php echo (int) $booking['item']; ?>">
             <p class="booking-status" data-booking-status role="status" aria-live="polite"></p>
