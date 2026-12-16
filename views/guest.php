@@ -25,7 +25,7 @@ osc_show_flash_message();
 
 if (($link['kind'] ?? 'none') === 'none') { ?>
     <p><?php echo osc_esc_html(__('This link has expired or was changed. Links to confirm a request work for 24 hours.', $d)); ?></p>
-    <p><a class="oe-btn" href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php echo osc_esc_html(__('Go to the home page', $d)); ?></a></p>
+    <p><a class="oe-btn" href="<?php echo osc_esc_html(Plugin::homeUrl()); ?>"><?php echo osc_esc_html(__('Go to the home page', $d)); ?></a></p>
     <?php
     return;
 }
@@ -34,6 +34,7 @@ if (($link['kind'] ?? 'none') === 'none') { ?>
     <p><strong><?php echo osc_esc_html((string) $link['title']); ?></strong><br>
         <?php echo osc_esc_html((string) $link['when']); ?></p>
     <form method="post" action="<?php echo osc_esc_html($url); ?>" class="nocsrf oe-actions">
+        <?php echo Plugin::languageField(); ?>
         <?php echo osc_csrf_token_form(); ?>
         <?php if ($link['kind'] === 'request') { ?>
             <button type="submit" class="oe-btn"><?php echo osc_esc_html(__('Send my booking request', $d)); ?></button>

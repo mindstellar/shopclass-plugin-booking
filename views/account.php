@@ -36,6 +36,7 @@ $today    = Availability::localDate(time(), $config->tz());
 /** A one-button form that posts an action on a booking. */
 $button = static function (string $do, int $id, string $label, bool $danger = false) use ($manage): string {
     return '<form method="post" action="' . osc_esc_html($manage) . '" class="oe-inline-form nocsrf">'
+        . Plugin::languageField()
         . osc_csrf_token_form()
         . '<input type="hidden" name="do" value="' . osc_esc_html($do) . '">'
         . '<input type="hidden" name="id" value="' . $id . '">'
@@ -91,6 +92,7 @@ if ($item !== null && (int) $item['fk_i_user_id'] === $userId && $mode !== '') {
     <p><a href="<?php echo osc_esc_html($account); ?>">&larr; <?php echo osc_esc_html(__('All bookings', $d)); ?></a></p>
     <h2><?php echo osc_esc_html((string) $item['s_title']); ?></h2>
     <form method="post" action="<?php echo osc_esc_html($manage); ?>" class="nocsrf booking-settings">
+        <?php echo Plugin::languageField(); ?>
         <?php echo osc_csrf_token_form(); ?>
         <input type="hidden" name="do" value="listing">
         <input type="hidden" name="item" value="<?php echo (int) $itemId; ?>">
