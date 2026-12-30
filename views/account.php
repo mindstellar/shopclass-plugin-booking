@@ -22,6 +22,11 @@ if (!defined('ABS_PATH')) {
     exit('Direct access is not allowed.');
 }
 
+// Core's old ?file= address opens this page without the route's sign-in check.
+if (!osc_is_web_user_logged_in()) {
+    return;
+}
+
 $d        = 'booking';
 $service  = Plugin::service();
 $store    = $service->store();
@@ -184,10 +189,7 @@ if (!array_key_exists($status, $tabs)) {
     $status = '';
 }
 $requests = $store->forSeller($userId, $status, 50);
-$items    = array_values(array_filter(
-    $store->sellerItems($userId),
-    static fn (array $i): bool => $config->modeForCategory((int) $i['fk_i_category_id']) !== ''
-));
+$items    = $store->sellerItems($userId, Plugin::bookableCategories());
 $mine = $store->forBuyer($userId, 50);
 
 if ($items !== array() || $requests !== array()) { ?>

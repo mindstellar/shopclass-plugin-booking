@@ -24,22 +24,22 @@ function osc_route_url($id, $args = array())
 }
 
 $base = array(array('name' => 'Dashboard', 'url' => 'x', 'class' => 'opt_dashboard'));
-$yes  = static fn (int $id): bool => true;
-$no   = static fn (int $id): bool => false;
+$as   = static fn (string $part): Closure => static fn (int $id): string => $part;
 
-pin('a user with no bookings and no bookable listing gets no entry', $base, Plugin::menu($base, $no));
-$menu = Plugin::menu($base, $yes);
+pin('a user with no bookings and no bookable listing gets no entry', $base, Plugin::menu($base, $as('')));
+$menu = Plugin::menu($base, $as('seller'));
 pin('a user who takes part gets it after the others', array('opt_dashboard', 'opt_booking'), array_column($menu, 'class'));
-pin('under Selling with the calendar icon', array('selling', 'calendar'), array($menu[1]['group'], $menu[1]['icon']));
+pin('a seller gets it under Selling with the calendar icon', array('selling', 'calendar'), array($menu[1]['group'], $menu[1]['icon']));
+pin('a buyer gets it in the main group', '', Plugin::menu($base, $as('buyer'))[1]['group']);
 $asked = array();
-Plugin::menu($base, static function (int $id) use (&$asked): bool {
+Plugin::menu($base, static function (int $id) use (&$asked): string {
     $asked[] = $id;
 
-    return false;
+    return '';
 });
 pin('the check is asked about the signed-in user', array(5), $asked);
 $GLOBALS['bookingUser'] = 0;
-pin('a signed-out visitor gets none', $base, Plugin::menu($base, $yes));
-pin('a menu that is not a list comes back as it was', 'x', Plugin::menu('x', $yes));
+pin('a signed-out visitor gets none', $base, Plugin::menu($base, $as('seller')));
+pin('a menu that is not a list comes back as it was', 'x', Plugin::menu('x', $as('seller')));
 
 exit(harness_result());

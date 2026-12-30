@@ -397,7 +397,11 @@ pin('the seller sees requests for their listings', 10, count($store->forSeller($
 pin('a stranger sees none', 0, count($store->forSeller($stranger)));
 check('titles come with them', $store->forSeller($seller)[0]['s_title'] !== '');
 pin('the buyer sees their own', 7, count($store->forBuyer($buyer)));
-check('the buyer, the seller and nobody else take part', $store->hasAnyFor($buyer) && $store->hasAnyFor($seller) && !$store->hasAnyFor($stranger) && !$store->hasAnyFor(0));
+pin(
+    'the buyer, the seller and nobody else take part',
+    array(array('seller' => false, 'buyer' => true), true, array('seller' => false, 'buyer' => false), array('seller' => false, 'buyer' => false)),
+    array($store->partsOf($buyer), $store->partsOf($seller)['seller'], $store->partsOf($stranger), $store->partsOf(0))
+);
 $host  = seed_user($admin, 'host', 'host@example.test');
 $owner = seed_user($admin, 'owner', 'owner@example.test');
 seed_item($admin, $cottages, $host, 'Lake hut');
@@ -426,6 +430,8 @@ pin('a seller with 250 newer listings elsewhere still gets it for an old one in 
     (int) $admin->query("SELECT COUNT(*) FROM {$p}t_item WHERE fk_i_user_id = $busy")->fetch_row()[0],
     $hasEntry($busy),
 ));
+pin('and finds it on the bookings page', array('Beach hut'), array_column($store->sellerItems($busy, Plugin::bookableCategories()), 's_title'));
+pin('no bookable category, no listings', array(), $store->sellerItems($busy, array()));
 $admin->query("UPDATE {$p}t_item SET fk_i_category_id = $cottages WHERE fk_i_user_id = $owner");
 pin('the answer is worked out once per request', false, $hasEntry($owner));
 
@@ -830,6 +836,15 @@ preg_match('#<textarea[^>]*name="blocked"[^>]*>(.*?)</textarea>#s', $form, $box)
 pin('the seller\'s box shows only their own dates', $day(20), trim($box[1] ?? ''));
 check('the import box shows their addresses, escaped', strpos($form, 'https://cal.example.com/a.ics?s=secret&amp;x=1') !== false);
 check('with the last result', strpos($form, 'Could not read calendar 2') !== false);
+
+$guestHut = seed_item($admin, $rentals, $stranger, 'Guest hut');
+$admin->query("UPDATE {$p}t_item SET fk_i_user_id = NULL, b_enabled = 0 WHERE pk_i_id = $guestHut");
+Params::setParam('item', (string) $guestHut);
+ob_start();
+include __DIR__ . '/../../views/account.php';
+$anonymous = (string) ob_get_clean();
+Params::setParam('item', '');
+pin('a signed-out visitor sees nothing of a guest\'s listing', '', trim($anonymous));
 
 $must('clearing the addresses', static fn () => $syncing->saveListing($inn, $seller, $settings('')));
 pin('clearing the addresses opens the imported dates again', array($day(20)), $store->blocked($inn, $today, $day(60)));

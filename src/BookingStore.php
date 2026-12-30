@@ -572,34 +572,42 @@ final class BookingStore
     }
 
     /**
-     * The listings $userId owns, with whether booking is on for each.
+     * The listings $userId owns in one of $categoryIds, with whether booking is on for each.
+     *
+     * @param int[] $categoryIds
      *
      * @return array<int,array<string,mixed>>
      */
-    public function sellerItems(int $userId, int $limit = 200): array
+    public function sellerItems(int $userId, array $categoryIds, int $limit = 200): array
     {
+        $categoryIds = array_values(array_unique(array_map('intval', $categoryIds)));
+        if ($userId <= 0 || $categoryIds === array()) {
+            return array();
+        }
+
         return Db::select(
             'SELECT i.pk_i_id, i.fk_i_category_id, ' . $this->titleSql('i.pk_i_id') . ' AS s_title, l.b_enabled'
             . ' FROM ' . self::t('t_item') . ' i LEFT JOIN ' . self::t('t_booking_listing') . ' l ON l.fk_i_item_id = i.pk_i_id'
-            . ' WHERE i.fk_i_user_id = ? ORDER BY i.pk_i_id DESC LIMIT ?',
-            array_merge($this->titleParams(), array($userId, $limit))
+            . ' WHERE i.fk_i_user_id = ? AND i.fk_i_category_id IN (' . implode(', ', array_fill(0, count($categoryIds), '?')) . ')'
+            . ' ORDER BY i.pk_i_id DESC LIMIT ?',
+            array_merge($this->titleParams(), array($userId), $categoryIds, array($limit))
         );
     }
 
     /**
-     * Whether $userId made a booking or owns a listing someone booked.
+     * Whether $userId owns a listing someone booked (seller), and whether they made a booking (buyer).
+     *
+     * @return array{seller:bool,buyer:bool}
      */
-    public function hasAnyFor(int $userId): bool
+    public function partsOf(int $userId): array
     {
-        if ($userId <= 0) {
-            return false;
-        }
-
-        return (bool) Db::scalar(
-            'SELECT EXISTS(SELECT 1 FROM ' . self::t('t_booking') . ' WHERE fk_i_user_id = ?)'
-            . ' OR EXISTS(SELECT 1 FROM ' . self::t('t_booking') . ' b JOIN ' . self::t('t_item') . ' i ON i.pk_i_id = b.fk_i_item_id WHERE i.fk_i_user_id = ?)',
+        $row = $userId <= 0 ? array() : Db::select(
+            'SELECT EXISTS(SELECT 1 FROM ' . self::t('t_booking') . ' b JOIN ' . self::t('t_item') . ' i ON i.pk_i_id = b.fk_i_item_id WHERE i.fk_i_user_id = ?) AS seller,'
+            . ' EXISTS(SELECT 1 FROM ' . self::t('t_booking') . ' WHERE fk_i_user_id = ?) AS buyer',
             array($userId, $userId)
-        );
+        )[0] ?? array();
+
+        return array('seller' => !empty($row['seller']), 'buyer' => !empty($row['buyer']));
     }
 
     /**

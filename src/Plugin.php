@@ -276,26 +276,28 @@ final class Plugin
 
     /**
      * The account nav entry, for a user with a booking or a listing in a category that takes bookings.
+     * It sits under Selling for a seller only.
      *
-     * @param mixed                      $items
-     * @param (callable(int):bool)|null  $takesPart stand-in for the database check in tests
+     * @param mixed                       $items
+     * @param (callable(int):string)|null $part stand-in for the database check in tests
      *
      * @return mixed
      */
-    public static function menu($items, ?callable $takesPart = null)
+    public static function menu($items, ?callable $part = null)
     {
         if (!is_array($items)) {
             return $items;
         }
         $userId = function_exists('osc_logged_user_id') ? (int) osc_logged_user_id() : 0;
-        if ($userId <= 0 || !($takesPart ?? array(self::class, 'takesPart'))($userId)) {
+        $role   = $userId > 0 ? ($part ?? array(self::class, 'part'))($userId) : '';
+        if ($role === '') {
             return $items;
         }
         $items[] = array(
             'name'  => __('Bookings', 'booking'),
             'url'   => osc_route_url(self::ROUTE_ACCOUNT),
             'class' => 'opt_booking',
-            'group' => 'selling',
+            'group' => $role === Status::SELLER ? 'selling' : '',
             'order' => 40,
             'icon'  => 'calendar',
         );
@@ -303,31 +305,42 @@ final class Plugin
         return $items;
     }
 
-    private static function takesPart(int $userId): bool
+    /**
+     * What $userId does with bookings: Status::SELLER, Status::BUYER or '' for nothing.
+     */
+    private static function part(int $userId): string
     {
         static $known = array();
         if (!isset($known[$userId])) {
-            $store = self::service()->store();
-            $known[$userId] = $store->hasAnyFor($userId)
-                || $store->hasItemIn($userId, self::service()->config()->bookableIds(self::categoryParents()));
+            $store  = self::service()->store();
+            $parts  = $store->partsOf($userId);
+            $seller = $parts['seller'] || $store->hasItemIn($userId, self::bookableCategories());
+            $known[$userId] = $seller ? Status::SELLER : ($parts['buyer'] ? Status::BUYER : '');
         }
 
         return $known[$userId];
     }
 
     /**
-     * Every category id => its parent's id (0 at the root).
+     * The enabled categories that take bookings, from the category tree core keeps cached.
      *
-     * @return array<int,int>
+     * @return int[]
      */
-    private static function categoryParents(): array
+    public static function bookableCategories(): array
     {
-        $out = array();
-        foreach ((array) \Category::getInstance()->listAll(false) as $row) {
-            $out[(int) $row['pk_i_id']] = (int) ($row['fk_i_parent_id'] ?? 0);
+        $config = self::service()->config();
+        if ($config->categories === array()) {
+            return array();
+        }
+        $parents = array();
+        $queue   = (array) \Category::getInstance()->toTree();
+        while ($queue !== array()) {
+            $row = array_pop($queue);
+            $parents[(int) $row['pk_i_id']] = (int) ($row['fk_i_parent_id'] ?? 0);
+            array_push($queue, ...array_values((array) ($row['categories'] ?? array())));
         }
 
-        return $out;
+        return $config->bookableIds($parents);
     }
 
     public static function homeUrl(): string

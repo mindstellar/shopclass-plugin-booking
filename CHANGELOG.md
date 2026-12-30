@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.5
+
+### Security
+- A signed-out visitor can no longer see the title of a guest's listing through an old page address.
+
+### Changed
+- Buyers see Bookings in the main part of the account menu, not under Selling.
+- The account menu loads faster.
+
+### Fixed
+- The bookings page finds a bookable listing also when the seller has many newer listings.
+
 ## 0.2.4
 
 ### Changed
