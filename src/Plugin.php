@@ -23,7 +23,7 @@ use RuntimeException;
  */
 final class Plugin
 {
-    public const VERSION = '0.2.4';
+    public const VERSION = '0.2.5';
 
     /** Bump with every new migration file. */
     public const SCHEMA = 2;
