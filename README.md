@@ -130,3 +130,7 @@ https://github.com/mindstellar/shopclass-plugin-booking/issues
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+## Upcoming bookings
+
+Call `$service->store()->upcoming((int) osc_logged_user_id(), 3)` for the next three visits as buyer or host. Omit the limit to include all active and upcoming bookings.

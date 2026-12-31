@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Booking Calendar 0.2.3\n"
+"Project-Id-Version: Booking Calendar 0.2.6\n"
 "Report-Msgid-Bugs-To: https://github.com/mindstellar/shopclass-plugin-booking/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -28,7 +28,7 @@ msgstr ""
 msgid "A booking request expired before it was answered."
 msgstr ""
 
-#: views/account.php:207
+#: views/account.php:211
 msgid "Accept"
 msgstr ""
 
@@ -36,16 +36,16 @@ msgstr ""
 msgid "Accept or decline the request"
 msgstr ""
 
-#: views/account.php:163
+#: views/account.php:170
 msgid "Add this address to Google, Apple or Outlook calendar"
 msgstr ""
 
 #: admin/bookings.php:38
-#: views/account.php:180
+#: views/account.php:187
 msgid "All"
 msgstr ""
 
-#: views/account.php:91
+#: views/account.php:97
 msgid "All bookings"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid "Booking Calendar needs Shopclass 7.0 and is switched off. Update Shopclass to use it."
 msgstr ""
 
-#: views/calendar.php:123
+#: views/calendar.php:124
 msgid "Booking as %1$s, %2$s"
 msgstr ""
 
@@ -122,7 +122,7 @@ msgstr ""
 msgid "Booking request sent: %s"
 msgstr ""
 
-#: views/account.php:229
+#: views/account.php:233
 msgid "Booking settings"
 msgstr ""
 
@@ -138,8 +138,8 @@ msgstr ""
 #: src/Admin.php:27
 #: src/Admin.php:37
 #: src/Plugin.php:162
-#: src/Plugin.php:295
-#: views/account.php:98
+#: src/Plugin.php:297
+#: views/account.php:105
 msgid "Bookings"
 msgstr ""
 
@@ -159,7 +159,7 @@ msgstr ""
 msgid "Calendar address %1$d: %2$s"
 msgstr ""
 
-#: views/account.php:161
+#: views/account.php:168
 msgid "Calendar feed"
 msgstr ""
 
@@ -167,20 +167,20 @@ msgstr ""
 msgid "Calendars read: %1$d. Dates closed: %2$d."
 msgstr ""
 
-#: views/account.php:148
+#: views/account.php:155
 msgid "Calendars to import"
 msgstr ""
 
-#: views/account.php:243
+#: views/account.php:247
 msgid "Cancel"
 msgstr ""
 
-#: views/account.php:211
+#: views/account.php:215
 msgid "Cancel booking"
 msgstr ""
 
 #: src/Notifier.php:73
-#: views/guest.php:43
+#: views/guest.php:44
 msgid "Cancel this booking"
 msgstr ""
 
@@ -200,11 +200,11 @@ msgstr ""
 msgid "Check availability"
 msgstr ""
 
-#: views/calendar.php:108
+#: views/calendar.php:109
 msgid "Check-in"
 msgstr ""
 
-#: views/calendar.php:111
+#: views/calendar.php:112
 msgid "Check-out"
 msgstr ""
 
@@ -212,7 +212,7 @@ msgstr ""
 msgid "Closed"
 msgstr ""
 
-#: views/account.php:140
+#: views/account.php:147
 msgid "Closed dates"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 msgid "Confirm my request"
 msgstr ""
 
-#: views/account.php:102
+#: views/account.php:109
 msgid "Confirm requests at once, without asking me"
 msgstr ""
 
@@ -237,7 +237,7 @@ msgid "Confirm your booking request: %s"
 msgstr ""
 
 #: src/Status.php:103
-#: views/account.php:180
+#: views/account.php:187
 msgid "Confirmed"
 msgstr ""
 
@@ -245,11 +245,11 @@ msgstr ""
 msgid "Could not read calendar %1$d (%2$s): %3$s Dates imported before are kept."
 msgstr ""
 
-#: views/calendar.php:115
+#: views/calendar.php:116
 msgid "Date and time"
 msgstr ""
 
-#: views/account.php:142
+#: views/account.php:149
 msgid "Dates nobody can book"
 msgstr ""
 
@@ -257,7 +257,7 @@ msgstr ""
 msgid "Deactivating the plugin keeps every booking. Uninstalling it deletes all bookings and these settings."
 msgstr ""
 
-#: views/account.php:209
+#: views/account.php:213
 msgid "Decline"
 msgstr ""
 
@@ -274,11 +274,11 @@ msgstr ""
 msgid "Defaults and limits"
 msgstr ""
 
-#: src/BookingStore.php:542
+#: src/BookingStore.php:570
 msgid "Deleted user"
 msgstr ""
 
-#: views/calendar.php:133
+#: views/calendar.php:134
 msgid "E-mail"
 msgstr ""
 
@@ -310,15 +310,15 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: views/account.php:193
+#: views/account.php:197
 msgid "Filter requests"
 msgstr ""
 
-#: views/account.php:127
+#: views/account.php:134
 msgid "For each day, the hours you take bookings, such as 09:00-12:00, 13:00-17:00. Leave a day empty to close it."
 msgstr ""
 
-#: views/account.php:89
+#: views/account.php:95
 msgid "Friday"
 msgstr ""
 
@@ -346,15 +346,15 @@ msgstr ""
 msgid "Import sellers' other calendars"
 msgstr ""
 
-#: views/account.php:165
+#: views/account.php:172
 msgid "Keep it private: anyone with it sees your bookings."
 msgstr ""
 
-#: views/account.php:152
+#: views/account.php:159
 msgid "Last checked %1$s: %2$s"
 msgstr ""
 
-#: views/account.php:123
+#: views/account.php:130
 msgid "Length of one booking, in minutes"
 msgstr ""
 
@@ -378,7 +378,7 @@ msgstr ""
 msgid "Listing %d"
 msgstr ""
 
-#: views/account.php:168
+#: views/account.php:175
 msgid "Make a new address and stop the old one"
 msgstr ""
 
@@ -386,12 +386,12 @@ msgstr ""
 msgid "Manage bookings for this listing"
 msgstr ""
 
-#: views/calendar.php:139
+#: views/calendar.php:140
 msgid "Message to the seller (optional)"
 msgstr ""
 
 #: settings.php:70
-#: views/account.php:114
+#: views/account.php:121
 msgid "Minimum nights"
 msgstr ""
 
@@ -399,7 +399,7 @@ msgstr ""
 msgid "Minimum stay: %d nights."
 msgstr ""
 
-#: views/account.php:89
+#: views/account.php:95
 msgid "Monday"
 msgstr ""
 
@@ -431,15 +431,15 @@ msgstr ""
 msgid "No free times on this day."
 msgstr ""
 
-#: views/account.php:200
+#: views/account.php:204
 msgid "No requests here."
 msgstr ""
 
-#: views/account.php:221
+#: views/account.php:225
 msgid "None of your listings is in a category that takes bookings."
 msgstr ""
 
-#: views/account.php:154
+#: views/account.php:161
 msgid "Not checked yet. This takes a few minutes."
 msgstr ""
 
@@ -451,11 +451,11 @@ msgstr ""
 msgid "Now pick your check-out date."
 msgstr ""
 
-#: views/account.php:228
+#: views/account.php:232
 msgid "Off"
 msgstr ""
 
-#: views/account.php:144
+#: views/account.php:151
 msgid "One per line: a date like 2026-12-24, or a range like 2026-12-24..2026-12-31."
 msgstr ""
 
@@ -471,7 +471,7 @@ msgstr ""
 msgid "Open per listing"
 msgstr ""
 
-#: views/account.php:121
+#: views/account.php:128
 msgid "Opening hours"
 msgstr ""
 
@@ -479,7 +479,7 @@ msgstr ""
 msgid "Pages"
 msgstr ""
 
-#: views/account.php:150
+#: views/account.php:157
 msgid "Paste the calendar address (.ics) from Airbnb, Booking.com, Google Calendar and so on, one per line, up to 3. Dates booked there are closed here. Checked every hour."
 msgstr ""
 
@@ -491,7 +491,7 @@ msgstr ""
 msgid "Per account, site and API together. 0 means no limit."
 msgstr ""
 
-#: views/calendar.php:136
+#: views/calendar.php:137
 msgid "Phone (optional)"
 msgstr ""
 
@@ -535,7 +535,7 @@ msgstr ""
 msgid "Previous month"
 msgstr ""
 
-#: views/account.php:104
+#: views/account.php:111
 msgid "Price note"
 msgstr ""
 
@@ -543,7 +543,7 @@ msgstr ""
 msgid "Request expiry (hours)"
 msgstr ""
 
-#: views/account.php:192
+#: views/account.php:196
 msgid "Requests for your listings"
 msgstr ""
 
@@ -551,11 +551,11 @@ msgstr ""
 msgid "Requests per hour"
 msgstr ""
 
-#: views/account.php:89
+#: views/account.php:95
 msgid "Saturday"
 msgstr ""
 
-#: views/account.php:171
+#: views/account.php:178
 msgid "Save"
 msgstr ""
 
@@ -571,11 +571,11 @@ msgstr ""
 msgid "Send a booking e-mail"
 msgstr ""
 
-#: views/calendar.php:142
+#: views/calendar.php:143
 msgid "Send booking request"
 msgstr ""
 
-#: views/guest.php:39
+#: views/guest.php:40
 msgid "Send my booking request"
 msgstr ""
 
@@ -584,15 +584,15 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: views/account.php:107
+#: views/account.php:114
 msgid "Shown above the calendar, such as \"80 a night, cleaning 30\"."
 msgstr ""
 
-#: views/calendar.php:147
+#: views/calendar.php:148
 msgid "Sign in to book"
 msgstr ""
 
-#: views/calendar.php:148
+#: views/calendar.php:149
 msgid "Sign in to send a booking request."
 msgstr ""
 
@@ -612,23 +612,23 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: views/guest.php:41
+#: views/guest.php:42
 msgid "Status: %s"
 msgstr ""
 
-#: views/account.php:112
+#: views/account.php:119
 msgid "Stays"
 msgstr ""
 
-#: views/account.php:89
+#: views/account.php:95
 msgid "Sunday"
 msgstr ""
 
-#: views/account.php:100
+#: views/account.php:107
 msgid "Take bookings for this listing"
 msgstr ""
 
-#: views/account.php:228
+#: views/account.php:232
 msgid "Taking bookings"
 msgstr ""
 
@@ -681,7 +681,7 @@ msgstr ""
 msgid "The minimum stay is %d nights."
 msgstr ""
 
-#: views/calendar.php:145
+#: views/calendar.php:146
 msgid "The seller accepts or declines by e-mail. You pay nothing here."
 msgstr ""
 
@@ -727,7 +727,7 @@ msgstr ""
 msgid "This request was already confirmed."
 msgstr ""
 
-#: views/account.php:89
+#: views/account.php:95
 msgid "Thursday"
 msgstr ""
 
@@ -747,7 +747,7 @@ msgstr ""
 msgid "Too many requests from your address. Please try again later."
 msgstr ""
 
-#: views/account.php:89
+#: views/account.php:95
 msgid "Tuesday"
 msgstr ""
 
@@ -796,7 +796,7 @@ msgstr ""
 msgid "Visitors without an account confirm their e-mail before the seller sees it."
 msgstr ""
 
-#: views/account.php:180
+#: views/account.php:187
 msgid "Waiting"
 msgstr ""
 
@@ -812,11 +812,11 @@ msgstr ""
 msgid "Waiting requests one buyer may have on one listing."
 msgstr ""
 
-#: views/calendar.php:144
+#: views/calendar.php:145
 msgid "We will e-mail you a link to confirm your request."
 msgstr ""
 
-#: views/account.php:89
+#: views/account.php:95
 msgid "Wednesday"
 msgstr ""
 
@@ -848,11 +848,11 @@ msgstr ""
 msgid "You have a new booking request."
 msgstr ""
 
-#: views/account.php:239
+#: views/account.php:243
 msgid "You have not booked anything yet."
 msgstr ""
 
-#: views/calendar.php:145
+#: views/calendar.php:146
 msgid "Your booking is confirmed at once. You pay nothing here."
 msgstr ""
 
@@ -868,15 +868,15 @@ msgstr ""
 msgid "Your booking request was sent. The seller will accept or decline it."
 msgstr ""
 
-#: views/account.php:237
+#: views/account.php:241
 msgid "Your bookings"
 msgstr ""
 
-#: views/account.php:219
+#: views/account.php:223
 msgid "Your listings"
 msgstr ""
 
-#: views/calendar.php:129
+#: views/calendar.php:130
 msgid "Your name"
 msgstr ""
 

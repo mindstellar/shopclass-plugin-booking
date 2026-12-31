@@ -397,6 +397,34 @@ final class BookingStore
     }
 
     /**
+     * Current and upcoming visits as buyer or host, earliest first. Zero returns the full agenda.
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    public function upcoming(int $userId, int $limit = 0): array
+    {
+        if ($userId <= 0 || $limit < 0) {
+            return array();
+        }
+
+        $now = UtcDatetime::format(time());
+        $bookings = self::t('t_booking');
+        $items = self::t('t_item');
+        $select = "SELECT b.pk_i_id FROM $bookings b";
+        $active = ' AND b.b_hold = 1 AND b.dt_end > ?';
+
+        return Db::select(
+            'SELECT b.pk_i_id, b.fk_i_item_id, i.fk_i_user_id AS i_owner_id, b.s_mode,'
+            . ' b.dt_start, b.dt_end, b.s_status, ' . $this->titleSql('b.fk_i_item_id') . ' AS s_title'
+            . " FROM ($select WHERE b.fk_i_user_id = ? $active"
+            . " UNION $select JOIN $items i ON i.pk_i_id = b.fk_i_item_id WHERE i.fk_i_user_id = ? $active) visits"
+            . " STRAIGHT_JOIN $bookings b ON b.pk_i_id = visits.pk_i_id JOIN $items i ON i.pk_i_id = b.fk_i_item_id"
+            . ' ORDER BY b.dt_start, b.pk_i_id' . ($limit ? ' LIMIT ' . $limit : ''),
+            array_merge($this->titleParams(), array($userId, $now, $userId, $now))
+        );
+    }
+
+    /**
      * Every booking, for the admin, newest first.
      *
      * @return array<int,array<string,mixed>>

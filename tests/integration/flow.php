@@ -397,6 +397,16 @@ pin('the seller sees requests for their listings', 10, count($store->forSeller($
 pin('a stranger sees none', 0, count($store->forSeller($stranger)));
 check('titles come with them', $store->forSeller($seller)[0]['s_title'] !== '');
 pin('the buyer sees their own', 7, count($store->forBuyer($buyer)));
+foreach (array($buyer, $seller) as $person) {
+    $rows = $person === $buyer ? $store->forBuyer($person) : $store->forSeller($person);
+    $live = array_filter($rows, static fn ($row) => Status::holds($row['s_status']) && $row['dt_end'] > gmdate('Y-m-d H:i:s'));
+    usort($live, static fn ($a, $b) => [$a['dt_start'], $a['pk_i_id']] <=> [$b['dt_start'], $b['pk_i_id']]);
+    check('the agenda fixture has several bookings', count($live) > 1);
+    pin('the dashboard shows only the next visit', array_column(array_slice($live, 0, 1), 'pk_i_id'), array_column($store->upcoming($person, 1), 'pk_i_id'));
+    pin('the full agenda skips closed bookings', array_column($live, 'pk_i_id'), array_column($store->upcoming($person), 'pk_i_id'));
+}
+pin('the agenda excludes other accounts', array(), $store->upcoming($stranger));
+pin('guests have no private agenda', array(), $store->upcoming(0));
 pin(
     'the buyer, the seller and nobody else take part',
     array(array('seller' => false, 'buyer' => true), true, array('seller' => false, 'buyer' => false), array('seller' => false, 'buyer' => false)),

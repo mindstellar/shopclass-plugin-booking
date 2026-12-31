@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6
+
+- Add upcoming bookings for buyers and hosts.
+
 ## 0.2.5
 
 ### Security
