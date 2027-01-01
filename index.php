@@ -8,7 +8,7 @@ Author: Navjot Tomer (Mindstellar)
 Author URI: https://mindstellar.com
 Short Name: booking
 Requires Shopclass: 7.0.0
-Tested up to: 7.2
+Tested up to: 7.2.1
 Requires PHP: 8.0
 Support URI: https://github.com/mindstellar/shopclass-plugin-booking/issues
 Modes: classifieds, shop

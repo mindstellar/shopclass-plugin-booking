@@ -1,4 +1,5 @@
 <?php
+defined('ABS_PATH') || exit;
 
 /*
  * This file is part of the Booking Calendar plugin for Shopclass.
