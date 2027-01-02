@@ -7,6 +7,7 @@ Version: 0.2.6
 Author: Navjot Tomer (Mindstellar)
 Author URI: https://mindstellar.com
 Short Name: booking
+Plugin update URI: booking
 Requires Shopclass: 7.0.0
 Tested up to: 7.2.1
 Requires PHP: 8.0

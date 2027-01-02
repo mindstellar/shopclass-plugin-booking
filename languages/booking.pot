@@ -86,7 +86,7 @@ msgstr ""
 msgid "Booking Calendar"
 msgstr ""
 
-#: index.php:56
+#: index.php:57
 msgid "Booking Calendar needs Shopclass 7.0 and is switched off. Update Shopclass to use it."
 msgstr ""
 
